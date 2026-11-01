@@ -2342,7 +2342,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; -webkit-tap-highl
     if (isCollapsed('notes')) return miniCol(tr('Заметки'), 'notes');
     var list = el('div', { class: 'cards' }), ns = notes();
     ns.forEach(function (t) { list.appendChild(noteCard(t)); });
-    var addBtn = el('button', { class: 'add-card', text: tr('+ Заметка') });
+    var addBtn = el('button', { class: 'add-card', text: tr('+ Заметка'), data: { k: 'notes' } });
     addBtn.addEventListener('click', function () { inlineInput(addBtn, tr('Текст заметки'), createNote); });
     var sec = el('section', { class: 'col notes' },
       el('div', { class: 'col-head' }, el('h3', { class: 'col-name', text: '✎ ' + tr('Заметки') }), el('span', { class: 'count', text: String(ns.length) }), foldBtn('notes')),
@@ -2391,7 +2391,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; -webkit-tap-highl
     if (isCollapsed('routines')) return miniCol(tr('Рутины'), 'routines');
     var list = el('div', { class: 'cards' });
     presets().forEach(function (p) { list.appendChild(presetCard(p)); });
-    var addBtn = el('button', { class: 'add-card', text: tr('+ Рутина') });
+    var addBtn = el('button', { class: 'add-card', text: tr('+ Рутина'), data: { k: 'routines' } });
     addBtn.addEventListener('click', function () { inlineInput(addBtn, tr('Название рутины'), function (v) { commitPreset(newPreset(v, 30)); }); });
     var rsec = el('section', { class: 'col routines' },
       el('div', { class: 'col-head' }, el('h3', { class: 'col-name', text: '↻ ' + tr('Рутины') }), el('span', { class: 'count', text: String(list.children.length) }), foldBtn('routines')),
@@ -3098,7 +3098,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; -webkit-tap-highl
         var d = draftOf(id); if (!d) return;
         d.status = col.id; d.order = order; commitTask(d);
       });
-      var addBtn = el('button', { class: 'add-card', text: tr('+ Добавить карточку') });
+      var addBtn = el('button', { class: 'add-card', text: tr('+ Добавить карточку'), data: { k: 'col:' + col.id } });
       addBtn.addEventListener('click', function () {
         inlineInput(addBtn, tr('Название задачи'), function (v) { commitTask(newDraft({ title: v, status: col.id })); });
       });
@@ -3119,16 +3119,21 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; -webkit-tap-highl
     return wrap;
   }
   function inlineInput(btn, placeholder, onCommit) {
+    var chain = false;
     var inp = el('input', { class: 'inline-input', placeholder: placeholder, 'aria-label': placeholder });
     btn.replaceWith(inp); inp.focus();
     var done = false;
     function finish(commit) {
       if (done) return; done = true;
       var v = inp.value.trim();
-      if (commit && v) { inp.blur(); onCommit(v); }
+      if (commit && v) {
+        inp.blur(); onCommit(v);
+        // Enter: сразу начинаем следующую карточку в той же колонке
+        if (chain && btn.dataset.k) setTimeout(function () { var nb = document.querySelector('.add-card[data-k="' + btn.dataset.k + '"]'); if (nb) nb.click(); }, 0);
+      }
       else { if (inp.isConnected) inp.replaceWith(btn); if (needRender) setTimeout(softRender, 0); }
     }
-    inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') finish(true); if (e.key === 'Escape') finish(false); });
+    inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') { chain = true; finish(true); } if (e.key === 'Escape') finish(false); });
     inp.addEventListener('blur', function () { finish(true); });
   }
   function cardNode(t) {
