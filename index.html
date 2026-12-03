@@ -1798,9 +1798,11 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; -webkit-tap-highl
   var cfg = lsGet(CFG_KEY);
   var ui = lsGet(UI_KEY) || {};
   PPM = clamp(+ui.ppm || 1, 0.4, 64);
-  var DEFAULT_SETTINGS = { theme: 'system', entrance: 'pop', entranceMs: 900, popScale: 25, popRot: 40, popMove: 40, calW: 50, calWF: 33, zoomMs: 160, tNight: 58, tWork: 70, tDinner: 70, placeFx: 'pop', sound: !window.matchMedia('(pointer: coarse)').matches, volume: 50, hoverVol: 25, hoverShift: 0, wheel: 'scroll', layout: 'left', slide: 600, hover: 200, grip: 4, idle: 60, onHide: true, onBlur: false, squash: 'day', poll: 60,
+  var DEFAULT_SETTINGS = { theme: 'system', entrance: 'pop', entranceMs: 900, popScale: 25, popRot: 40, popMove: 40, calW: 50, calWF: 59, zoomMs: 160, tNight: 58, tWork: 70, tDinner: 70, placeFx: 'pop', sound: !window.matchMedia('(pointer: coarse)').matches, volume: 50, hoverVol: 25, hoverShift: 0, wheel: 'scroll', layout: 'left', slide: 600, hover: 200, grip: 4, idle: 60, onHide: true, onBlur: false, squash: 'day', poll: 60,
     lang: 'en', device: /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent) ? 'phone' : 'computer' };
   var settings = Object.assign({}, DEFAULT_SETTINGS, ui.settings || {});
+  // однократно: ширина календаря в режимах F и I стала в 1.8 раза больше
+  if (ui.settings && !ui.calWF18) { if (ui.settings.calWF != null) settings.calWF = Math.min(90, Math.round(settings.calWF * 1.8)); ui.calWF18 = 1; ui.settings = settings; lsSet(UI_KEY, ui); }
   document.documentElement.style.setProperty('--hover-ms', settings.hover + 'ms');
   setLang(settings.lang);
   function applyTheme() {
@@ -2492,7 +2494,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; -webkit-tap-highl
   // ширина календаря: доля экрана для обычного режима и для режима F
   function applyColumns() {
     var root = $('view'), focusOn = root.dataset.focus === '1';
-    if (focusOn) { var w = clamp(settings.calWF, 15, 70), side = (100 - w) / 2; root.style.gridTemplateColumns = 'minmax(0,' + side + 'fr) minmax(0,' + w + 'fr) minmax(0,' + side + 'fr)'; }
+    if (focusOn) { var w = clamp(settings.calWF, 15, 90), side = (100 - w) / 2; root.style.gridTemplateColumns = 'minmax(0,' + side + 'fr) minmax(0,' + w + 'fr) minmax(0,' + side + 'fr)'; }
     else {
       var c = clamp(settings.calW, 20, 80), b = 100 - c;
       root.style.gridTemplateColumns = settings.layout === 'right' ? 'minmax(0,' + b + 'fr) minmax(0,' + c + 'fr)' : 'minmax(0,' + c + 'fr) minmax(0,' + b + 'fr)';
@@ -4033,7 +4035,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; -webkit-tap-highl
       row(tr('Календарь'), 's-layout', sel('s-layout', settings.layout, [['left', tr('Слева, канбан справа')], ['right', tr('Справа, канбан слева')]],
         function (v) { settings.layout = v; $('view').dataset.layout = v; applyColumns(); }), tr('Расположение двух частей на широком экране.')),
       row(tr('Ширина календаря'), 's-calw', rngCtl('s-calw', 'calW', 25, 75, applyColumns), tr('Доля экрана в обычном режиме, %.')),
-      row(tr('Ширина календаря в фокусе'), 's-calwf', rngCtl('s-calwf', 'calWF', 20, 60, applyColumns), tr('Доля экрана в режиме F, %. Остаток делится поровну между пустой левой частью и канбаном.'))
+      row(tr('Ширина календаря в фокусе'), 's-calwf', rngCtl('s-calwf', 'calWF', 20, 90, applyColumns), tr('Доля экрана в режиме F, %. Остаток делится поровну между пустой левой частью и канбаном.'))
       ]),
       group('calendar', tr('Календарь и мышь'), [
       row(tr('Плавность зума'), 's-zoomms', msCtl('s-zoomms', 'zoomMs', 600, 20), tr('Время сглаживания при масштабировании колесом (Ctrl или Alt + колесо). 0 — без сглаживания.')),
