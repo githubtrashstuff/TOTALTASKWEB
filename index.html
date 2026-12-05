@@ -415,6 +415,14 @@ body.note-open { overflow: hidden; }
 .tm-tool.has::after { content: ""; position: absolute; top: 4px; right: 4px; width: 7px; height: 7px; border-radius: 50%; background: var(--accent, #e5484d); }
 .tm-panel { position: fixed; z-index: 70; display: flex; flex-direction: column; gap: 12px; padding: 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 12px 36px rgb(0 0 0 / .35); overflow: auto; }
 .tm-panel[hidden] { display: none; }
+.imp-text { width: 100%; font: 13px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; padding: 10px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); resize: vertical; min-height: 140px; }
+.imp-prev { display: flex; flex-direction: column; gap: 4px; max-height: 220px; overflow: auto; font-size: 13px; }
+.imp-prev:empty { display: none; }
+.imp-day { margin-top: 4px; font-weight: 600; color: var(--muted); }
+.imp-row { display: flex; gap: 10px; padding: 4px 8px; border-radius: 6px; background: var(--col); }
+.imp-time { flex: none; width: 92px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.imp-err { color: #E5484D; }
+.imp-pre { white-space: pre-wrap; overflow-wrap: anywhere; font: 12px/1.45 ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--col); padding: 10px; border-radius: 10px; margin: 8px 0 0; max-height: 280px; overflow: auto; }
 .modal h2 { margin: 0; font-family: var(--font-display); font-size: 18px; }
 .field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
 .field label, .flabel { font-size: 12px; font-weight: 600; color: var(--muted); }
@@ -513,6 +521,32 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; -webkit-tap-highl
   /* ---------- язык ---------- */
   var I18N = {
    "en": {
+    "Настройки → Импорт плана": "Settings → Import plan",
+    "Вставить план из внешней LLM (текст или JSON) и создать карточки; шаблоны и примеры там же": "Paste a plan from an external LLM (text or JSON) to create cards; templates and examples are there too",
+    "Импорт плана": "Import plan",
+    "Вставьте сюда план от LLM": "Paste the plan from the LLM here",
+    "Составьте план во внешней LLM по шаблону ниже, вставьте результат сюда. Формат (текст или JSON) определяется автоматически. Импорт отменяется одним Ctrl+Z.": "Ask an external LLM for a plan using a template below and paste the result here. The format (text or JSON) is detected automatically. One Ctrl+Z undoes the import.",
+    "Дата по умолчанию": "Default date",
+    "Формат": "Format",
+    "Авто": "Auto",
+    "Текст": "Text",
+    "Импортировать": "Import",
+    "Шаблон для LLM: текст": "LLM template: text",
+    "Шаблон для LLM: JSON": "LLM template: JSON",
+    "Скопировать шаблон": "Copy template",
+    "Вставить пример": "Insert example",
+    "Скопировано": "Copied",
+    "весь день": "all day",
+    "Строка {n}: ": "Line {n}: ",
+    "конец раньше начала": "end is not after start",
+    "неверное время": "invalid time",
+    "нет названия": "no title",
+    "описание без задачи": "description without a task",
+    "неверный JSON": "invalid JSON",
+    "ожидается массив задач, tasks или days": "expected an array of tasks, tasks or days",
+    "неверная дата": "invalid date",
+    "конец без начала": "end without start",
+    "{n} карточка|{n} карточки|{n} карточек": "{n} card|{n} cards",
     "Отменить последнее действие с карточкой (до 10 шагов)": "Undo the last card action (up to 10 steps)",
     "отмена последнего действия": "undo last action",
     "Ctrl + Z": "Ctrl + Z",
@@ -861,6 +895,32 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; -webkit-tap-highl
     "0 — без анимации.": "0 = no animation."
    },
    "de": {
+    "Настройки → Импорт плана": "Einstellungen → Plan importieren",
+    "Вставить план из внешней LLM (текст или JSON) и создать карточки; шаблоны и примеры там же": "Plan aus einem externen LLM (Text oder JSON) einfügen und Karten erstellen; Vorlagen und Beispiele sind dort ebenfalls",
+    "Импорт плана": "Plan importieren",
+    "Вставьте сюда план от LLM": "Plan vom LLM hier einfügen",
+    "Составьте план во внешней LLM по шаблону ниже, вставьте результат сюда. Формат (текст или JSON) определяется автоматически. Импорт отменяется одним Ctrl+Z.": "Lassen Sie ein externes LLM einen Plan nach einer Vorlage unten erstellen und fügen Sie das Ergebnis hier ein. Das Format (Text oder JSON) wird automatisch erkannt. Ein Strg+Z macht den Import rückgängig.",
+    "Дата по умолчанию": "Standarddatum",
+    "Формат": "Format",
+    "Авто": "Auto",
+    "Текст": "Text",
+    "Импортировать": "Importieren",
+    "Шаблон для LLM: текст": "LLM-Vorlage: Text",
+    "Шаблон для LLM: JSON": "LLM-Vorlage: JSON",
+    "Скопировать шаблон": "Vorlage kopieren",
+    "Вставить пример": "Beispiel einfügen",
+    "Скопировано": "Kopiert",
+    "весь день": "ganztägig",
+    "Строка {n}: ": "Zeile {n}: ",
+    "конец раньше начала": "Ende nicht nach Beginn",
+    "неверное время": "ungültige Zeit",
+    "нет названия": "kein Titel",
+    "описание без задачи": "Beschreibung ohne Aufgabe",
+    "неверный JSON": "ungültiges JSON",
+    "ожидается массив задач, tasks или days": "Array von Aufgaben, tasks oder days erwartet",
+    "неверная дата": "ungültiges Datum",
+    "конец без начала": "Ende ohne Beginn",
+    "{n} карточка|{n} карточки|{n} карточек": "{n} Karte|{n} Karten",
     "Отменить последнее действие с карточкой (до 10 шагов)": "Letzte Kartenaktion rückgängig (bis zu 10 Schritte)",
     "отмена последнего действия": "letzte Aktion rückgängig",
     "Ctrl + Z": "Strg + Z",
@@ -1209,6 +1269,32 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; -webkit-tap-highl
     "0 — без анимации.": "0 = keine Animation."
    },
    "zh": {
+    "Настройки → Импорт плана": "设置 → 导入计划",
+    "Вставить план из внешней LLM (текст или JSON) и создать карточки; шаблоны и примеры там же": "粘贴外部 LLM 生成的计划（文本或 JSON）来创建卡片；模板和示例也在那里",
+    "Импорт плана": "导入计划",
+    "Вставьте сюда план от LLM": "在此粘贴 LLM 生成的计划",
+    "Составьте план во внешней LLM по шаблону ниже, вставьте результат сюда. Формат (текст или JSON) определяется автоматически. Импорт отменяется одним Ctrl+Z.": "按下方模板让外部 LLM 生成计划，并将结果粘贴到这里。格式（文本或 JSON）会自动识别。按一次 Ctrl+Z 即可撤销导入。",
+    "Дата по умолчанию": "默认日期",
+    "Формат": "格式",
+    "Авто": "自动",
+    "Текст": "文本",
+    "Импортировать": "导入",
+    "Шаблон для LLM: текст": "LLM 模板：文本",
+    "Шаблон для LLM: JSON": "LLM 模板：JSON",
+    "Скопировать шаблон": "复制模板",
+    "Вставить пример": "插入示例",
+    "Скопировано": "已复制",
+    "весь день": "全天",
+    "Строка {n}: ": "第 {n} 行：",
+    "конец раньше начала": "结束早于开始",
+    "неверное время": "时间无效",
+    "нет названия": "没有标题",
+    "описание без задачи": "没有对应任务的描述",
+    "неверный JSON": "JSON 无效",
+    "ожидается массив задач, tasks или days": "需要任务数组、tasks 或 days",
+    "неверная дата": "日期无效",
+    "конец без начала": "有结束无开始",
+    "{n} карточка|{n} карточки|{n} карточек": "{n} 张卡片",
     "Отменить последнее действие с карточкой (до 10 шагов)": "撤销上一次卡片操作（最多 10 步）",
     "отмена последнего действия": "撤销上一步操作",
     "Ctrl + Z": "Ctrl + Z",
@@ -3958,7 +4044,214 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; -webkit-tap-highl
     rows.forEach(function (r) { if (r) d.appendChild(r); });
     return d;
   }
-  var HELP = [["Календарь", [["Колесо мыши", "Прокрутка по вертикали"], ["Alt + колесо / Ctrl + колесо", "Масштаб времени вокруг курсора (меняется в настройках)"], ["Правая кнопка по пустому месту + тянуть", "Прокрутка по вертикали (pan)"], ["Space", "Вернуться к линии текущего времени"], ["Tab", "Весь день на экране; второе нажатие — вернуться на прежнее место и масштаб"], ["Перетащить по пустому месту / правая кнопка + тянуть", "Создать карточку нужной длины (сверху видна длительность)"], ["Enter / клик мимо", "Сохранить заполняемую карточку"], ["Esc", "Отмена перетаскивания или закрытие окна"], ["Ctrl + Z", "Отменить последнее действие с карточкой (до 10 шагов)"]]], ["Карточки", [["Перетащить", "Перенести карточку; соседние раздвигаются в реальном времени"], ["Alt + перетащить", "Клонировать карточку"], ["Ctrl при перетаскивании", "Привязка по времени 5 минут (без клавиши — без привязки)"], ["Shift при перетаскивании", "Привязка по времени 10 минут"], ["Край блока в календаре", "Растягивание: тянуть верхний или нижний край"], ["Клик", "Открыть карточку"], ["Shift + клик", "Убрать карточку из календаря"], ["Shift + Alt + клик (канбан)", "Удалить карточку"], ["Правая кнопка по карточке", "Меню: цвет, значки, быстрые даты, удалить"], ["Перетащить из канбана в календарь", "Карточка ложится на точное время под курсором"]]], ["Колонки и режимы", [["Правая кнопка по колонке", "Меню колонки, в том числе удаление"], ["Кнопка сворачивания колонки", "Свернуть колонку до маленькой кнопки"], ["Режимы календаря", "День, 3 дня, неделя, месяц, I (бесконечная лента), F (фокус)"], ["Rutines", "Особая колонка: её карточки показываются в календаре кнопкой «show rutines»"], ["Кнопка AC", "Автоматический цвет для новых карточек"]]]];
+  var HELP = [["Календарь", [["Колесо мыши", "Прокрутка по вертикали"], ["Alt + колесо / Ctrl + колесо", "Масштаб времени вокруг курсора (меняется в настройках)"], ["Правая кнопка по пустому месту + тянуть", "Прокрутка по вертикали (pan)"], ["Space", "Вернуться к линии текущего времени"], ["Tab", "Весь день на экране; второе нажатие — вернуться на прежнее место и масштаб"], ["Перетащить по пустому месту / правая кнопка + тянуть", "Создать карточку нужной длины (сверху видна длительность)"], ["Enter / клик мимо", "Сохранить заполняемую карточку"], ["Esc", "Отмена перетаскивания или закрытие окна"], ["Ctrl + Z", "Отменить последнее действие с карточкой (до 10 шагов)"]]], ["Карточки", [["Перетащить", "Перенести карточку; соседние раздвигаются в реальном времени"], ["Alt + перетащить", "Клонировать карточку"], ["Ctrl при перетаскивании", "Привязка по времени 5 минут (без клавиши — без привязки)"], ["Shift при перетаскивании", "Привязка по времени 10 минут"], ["Край блока в календаре", "Растягивание: тянуть верхний или нижний край"], ["Клик", "Открыть карточку"], ["Shift + клик", "Убрать карточку из календаря"], ["Shift + Alt + клик (канбан)", "Удалить карточку"], ["Правая кнопка по карточке", "Меню: цвет, значки, быстрые даты, удалить"], ["Перетащить из канбана в календарь", "Карточка ложится на точное время под курсором"]]], ["Колонки и режимы", [["Правая кнопка по колонке", "Меню колонки, в том числе удаление"], ["Кнопка сворачивания колонки", "Свернуть колонку до маленькой кнопки"], ["Режимы календаря", "День, 3 дня, неделя, месяц, I (бесконечная лента), F (фокус)"], ["Rutines", "Особая колонка: её карточки показываются в календаре кнопкой «show rutines»"], ["Кнопка AC", "Автоматический цвет для новых карточек"], ["Настройки → Импорт плана", "Вставить план из внешней LLM (текст или JSON) и создать карточки; шаблоны и примеры там же"]]]];
+  /* ---------- импорт плана (текст или JSON) ---------- */
+  var IMPORT_TEXT_PROMPT = [
+    'Make my plan for the day as plain text in exactly this format. Output only the plan, no explanations, no code fences.',
+    '',
+    'FORMAT',
+    '- Optional date line before a block of tasks: YYYY-MM-DD (or "today" / "tomorrow"). Without it the import uses the date I choose in the app.',
+    '- One task per line, any of:',
+    '    START-END Title        (START and END are 24h HH:MM, END later than START, 24:00 allowed)',
+    '    START +MINUTES Title   (also +1h or +1h30)',
+    '    START Title            (default length 60 minutes)',
+    '    Title                  (no time: a card for the day without a slot)',
+    '- Optional tags anywhere in the title: #color (red orange yellow green teal blue purple pink), @area (work home finance health food sleep personal), !1 to !4 priority (1 = urgent), and any of these emoji as icons: ' + ICONS.join(' '),
+    '- A line starting with ">" adds a description to the task above it.',
+    '- Lines starting with // are ignored.',
+    '',
+    'EXAMPLE',
+    '2026-12-07',
+    '07:30-07:50 Wake up, shower #blue',
+    '08:00 +30 Breakfast #orange @food',
+    '09:00-11:00 Deep work: project report #red @work !1 🔥',
+    '> Draft sections 1-3 and send for review.',
+    '11:00 +15 Coffee break',
+    '13:00-14:00 Lunch #green',
+    '17:30 +1h Gym #teal @health 💪',
+    'Call the bank @finance',
+    '',
+    '2026-12-08',
+    '10:00-10:30 Planning #purple @work'
+  ].join('\n');
+  var IMPORT_JSON_PROMPT = [
+    'Make my plan for the day as JSON in exactly this format. Output only valid JSON, no comments, no explanations, no code fences.',
+    '',
+    'FORMAT',
+    '- Top level: {"date": "YYYY-MM-DD", "tasks": [...]}  or  {"days": [{"date": "YYYY-MM-DD", "tasks": [...]}]}  or just an array of tasks.',
+    '- A task has only one required field, "title". Fields:',
+    '    title     string',
+    '    date      "YYYY-MM-DD" (default: the day\'s date, else the date I choose in the app)',
+    '    start     "HH:MM" 24h, or minutes from midnight (0-1440)',
+    '    end       "HH:MM" or minutes, later than start',
+    '    duration  minutes, used when "end" is missing (default 60)',
+    '    color     red | orange | yellow | green | teal | blue | purple | pink',
+    '    labels    array of the same color names',
+    '    icons     array of emoji from: ' + ICONS.join(' '),
+    '    priority  1 to 4 (1 = urgent)',
+    '    area      work | home | finance | health | food | sleep | personal',
+    '    desc      string, details',
+    '- A task without "start" becomes a card for the day without a slot.',
+    '',
+    'EXAMPLE',
+    JSON.stringify({ days: [
+      { date: '2026-12-07', tasks: [
+        { title: 'Wake up, shower', start: '07:30', end: '07:50', color: 'blue' },
+        { title: 'Breakfast', start: '08:00', duration: 30, color: 'orange', area: 'food' },
+        { title: 'Deep work: project report', start: '09:00', end: '11:00', color: 'red', area: 'work', priority: 1, icons: ['🔥'], desc: 'Draft sections 1-3 and send for review.' },
+        { title: 'Lunch', start: '13:00', end: '14:00', color: 'green' },
+        { title: 'Call the bank', area: 'finance' } ] },
+      { date: '2026-12-08', tasks: [ { title: 'Planning', start: '10:00', end: '10:30', color: 'purple', area: 'work' } ] } ] }, null, 2)
+  ].join('\n');
+  function validISO(v) { return typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v) && iso(parse(v)) === v; }
+  function timeVal(v) {
+    if (typeof v === 'number') return isFinite(v) && v >= 0 && v <= 1440 ? Math.round(v) : null;
+    var m = /^(\d{1,2})[:.](\d{2})$/.exec(String(v == null ? '' : v).trim()); if (!m) return null;
+    var h = +m[1], mi = +m[2]; if (mi > 59 || h > 24 || (h === 24 && mi)) return null;
+    return h * 60 + mi;
+  }
+  function dateWord(v) {
+    v = String(v).trim().toLowerCase();
+    if (v === 'today' || v === 'сегодня') return todayISO;
+    if (v === 'tomorrow' || v === 'завтра') { var d = parse(todayISO); d.setDate(d.getDate() + 1); return iso(d); }
+    var m = /^(\d{1,2})\.(\d{1,2})\.(\d{4})$/.exec(v); if (m) v = m[3] + '-' + pad(+m[2]) + '-' + pad(+m[1]);
+    return validISO(v) ? v : null;
+  }
+  function colorId(v) { v = String(v || '').toLowerCase(); return COLORS.some(function (c) { return c.id === v; }) ? v : null; }
+  function areaId(v) { v = String(v || '').toLowerCase(); return AREAS.some(function (a) { return a.id === v; }) ? v : null; }
+  function finishImport(it) {
+    if (it.start != null) {
+      if (it.end == null) it.end = Math.min(1440, it.start + (it.estimate || 60));
+      if (it.end <= it.start) return tr('конец раньше начала');
+    }
+    return null;
+  }
+  function parseImportText(src, defDate) {
+    var items = [], errs = [], date = defDate, last = null;
+    src.split(/\r?\n/).forEach(function (raw, i) {
+      var line = raw.trim(); if (!line || /^```/.test(line) || /^\/\//.test(line)) return;
+      if (line.charAt(0) === '>') { if (last) last.desc = (last.desc ? last.desc + '\n' : '') + line.replace(/^>\s?/, ''); else errs.push({ n: i + 1, msg: tr('описание без задачи') }); return; }
+      var dl = line.replace(/^#+\s*/, '').replace(/^(date|дата)\s*:\s*/i, '').replace(/:$/, '').trim(), dv = dateWord(dl);
+      if (dv && !/\s/.test(dl)) { date = dv; return; }
+      line = line.replace(/^(?:[-*•]\s+|\d+[.)]\s+)/, '');
+      var T = '(\\d{1,2}[:.]\\d{2})', it = { date: date, start: null, end: null }, m, rest = line;
+      if ((m = new RegExp('^' + T + '\\s*(?:-|–|—|to|до)\\s*' + T + '\\s+(.+)$', 'i').exec(line))) { it.start = timeVal(m[1]); it.end = timeVal(m[2]); rest = m[3]; if (it.start == null || it.end == null) { errs.push({ n: i + 1, msg: tr('неверное время') }); return; } }
+      else if ((m = new RegExp('^' + T + '\\s*\\+\\s*(?:(\\d+)\\s*h)?\\s*(\\d+)?\\s*(?:m|min)?\\s+(.+)$', 'i').exec(line)) && (m[2] || m[3])) { it.start = timeVal(m[1]); it.estimate = (+m[2] || 0) * 60 + (+m[3] || 0); rest = m[4]; if (it.start == null) { errs.push({ n: i + 1, msg: tr('неверное время') }); return; } }
+      else if ((m = new RegExp('^' + T + '\\s+(.+)$').exec(line))) { it.start = timeVal(m[1]); rest = m[2]; if (it.start == null) { errs.push({ n: i + 1, msg: tr('неверное время') }); return; } }
+      var icons = [];
+      ICONS.forEach(function (ic) { if (rest.indexOf(ic) >= 0) { icons.push(ic); rest = rest.split(ic).join(' '); } });
+      rest = rest.replace(/(^|\s)#([a-z]+)(?=\s|$)/gi, function (all, sp, w) { var c = colorId(w); if (!c) return all; it.color = c; return sp; })
+        .replace(/(^|\s)@([a-z]+)(?=\s|$)/gi, function (all, sp, w) { var a = areaId(w); if (!a) return all; it.area = a; return sp; })
+        .replace(/(^|\s)!([1-4])(?=\s|$)/g, function (all, sp, p) { it.priority = +p; return sp; });
+      it.title = rest.replace(/\s+/g, ' ').trim();
+      if (icons.length) it.icons = icons;
+      if (!it.title) { errs.push({ n: i + 1, msg: tr('нет названия') }); return; }
+      var e = finishImport(it); if (e) { errs.push({ n: i + 1, msg: e }); return; }
+      items.push(it); last = it;
+    });
+    return { items: items, errs: errs };
+  }
+  function parseImportJson(src, defDate) {
+    var items = [], errs = [], data;
+    try { data = JSON.parse(src.split(/\r?\n/).filter(function (l) { return !/^\s*```/.test(l); }).join('\n')); }
+    catch (e) { return { items: [], errs: [{ n: 0, msg: tr('неверный JSON') + ': ' + e.message }] }; }
+    var groups = [];
+    if (Array.isArray(data)) groups.push({ date: defDate, tasks: data });
+    else if (data && Array.isArray(data.days)) data.days.forEach(function (d) { groups.push({ date: d && d.date, tasks: d && d.tasks }); });
+    else if (data && Array.isArray(data.tasks)) groups.push({ date: data.date, tasks: data.tasks });
+    else return { items: [], errs: [{ n: 0, msg: tr('ожидается массив задач, tasks или days') }] };
+    var k = 0;
+    groups.forEach(function (g) {
+      var gd = g.date == null ? defDate : dateWord(g.date);
+      if (!gd) { errs.push({ n: 0, msg: tr('неверная дата') + ': ' + g.date }); return; }
+      (g.tasks || []).forEach(function (t) {
+        k++;
+        if (!t || typeof t.title !== 'string' || !t.title.trim()) { errs.push({ n: k, msg: tr('нет названия') }); return; }
+        var it = { title: t.title.trim(), date: gd, start: null, end: null }, d = t.date == null ? gd : dateWord(t.date);
+        if (!d) { errs.push({ n: k, msg: tr('неверная дата') + ': ' + t.date }); return; }
+        it.date = d;
+        if (t.start != null) { it.start = timeVal(t.start); if (it.start == null) { errs.push({ n: k, msg: tr('неверное время') }); return; } }
+        if (t.end != null) { it.end = timeVal(t.end); if (it.end == null) { errs.push({ n: k, msg: tr('неверное время') }); return; } }
+        if (it.end != null && it.start == null) { errs.push({ n: k, msg: tr('конец без начала') }); return; }
+        var du = +(t.duration != null ? t.duration : t.estimate); if (du > 0) it.estimate = Math.round(du);
+        if (colorId(t.color)) it.color = colorId(t.color);
+        if (Array.isArray(t.labels)) { var ls = t.labels.map(colorId).filter(Boolean); if (ls.length) it.colors = ls; }
+        if (Array.isArray(t.icons)) { var ic = t.icons.filter(function (x) { return ICONS.indexOf(x) >= 0; }); if (ic.length) it.icons = ic; }
+        if (t.priority >= 1 && t.priority <= 4) it.priority = Math.round(t.priority);
+        if (areaId(t.area)) it.area = areaId(t.area);
+        if (typeof t.desc === 'string' && t.desc.trim()) it.desc = t.desc.trim();
+        var e = finishImport(it); if (e) { errs.push({ n: k, msg: e }); return; }
+        items.push(it);
+      });
+    });
+    return { items: items, errs: errs };
+  }
+  function parseImport(src, fmt, defDate) {
+    var f = fmt === 'auto' ? (/^\s*[\[{]/.test(src.replace(/^\s*```\w*\s*/, '')) ? 'json' : 'text') : fmt;
+    return f === 'json' ? parseImportJson(src, defDate) : parseImportText(src, defDate);
+  }
+  function runImport(items) {
+    var now = new Date().toISOString(), ops = [], t0 = Date.now();
+    items.forEach(function (it, i) {
+      var d = newDraft({ title: it.title, desc: it.desc || '', date: it.date, start: it.start, end: it.end, estimate: it.estimate || null, order: t0 + i });
+      ['color', 'colors', 'icons', 'priority', 'area'].forEach(function (k) { if (it[k] != null) d[k] = it[k]; });
+      d.updated = now;
+      ops.push({ k: 'put', path: pathForTask(d), id: d.id, full: clone(d), fields: {} });
+    });
+    if (!ops.length) return;
+    sfx('create');
+    addAction([{ cls: 'импорт', text: trn('{n} карточка|{n} карточки|{n} карточек', ops.length) }], ops);
+    render();
+  }
+  function copyText(text, btn) {
+    var ok = function () { var o = btn.textContent; btn.textContent = tr('Скопировано'); setTimeout(function () { btn.textContent = o; }, 1800); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(ok, function () {});
+  }
+  function importModal() {
+    var ta = el('textarea', { id: 'imp-text', class: 'imp-text', rows: '8', spellcheck: 'false', placeholder: tr('Вставьте сюда план от LLM') });
+    var fmt = el('select', { id: 'imp-fmt' }, el('option', { value: 'auto', text: tr('Авто') }), el('option', { value: 'text', text: tr('Текст') }), el('option', { value: 'json', text: 'JSON' }));
+    var dt = el('input', { id: 'imp-date', type: 'date', value: todayISO });
+    var prev = el('div', { class: 'imp-prev' }), go = el('button', { class: 'btn primary', type: 'button', text: tr('Импортировать'), disabled: true });
+    var cur = { items: [], errs: [] };
+    function refresh() {
+      cur = ta.value.trim() ? parseImport(ta.value, fmt.value, validISO(dt.value) ? dt.value : todayISO) : { items: [], errs: [] };
+      prev.textContent = '';
+      var byDate = {}; cur.items.forEach(function (it) { (byDate[it.date] = byDate[it.date] || []).push(it); });
+      Object.keys(byDate).sort().forEach(function (d) {
+        prev.appendChild(el('div', { class: 'imp-day', text: d }));
+        byDate[d].forEach(function (it) {
+          var when = it.start == null ? tr('весь день') : hhmm(it.start) + '–' + hhmm(it.end);
+          var row = el('div', { class: 'imp-row' }, el('span', { class: 'imp-time', text: when }), el('span', { class: 'imp-title', text: (it.icons || []).join('') + ' ' + it.title }));
+          if (it.color) { row.style.borderLeft = '4px solid ' + colorHex(it.color); }
+          prev.appendChild(row);
+        });
+      });
+      cur.errs.forEach(function (e) { prev.appendChild(el('div', { class: 'imp-err', text: (e.n ? tr('Строка {n}: ', { n: e.n }) : '') + e.msg })); });
+      go.disabled = !cur.items.length;
+      go.textContent = cur.items.length ? tr('Импортировать') + ' (' + cur.items.length + ')' : tr('Импортировать');
+    }
+    ta.addEventListener('input', refresh); fmt.addEventListener('change', refresh); dt.addEventListener('change', refresh);
+    go.addEventListener('click', function () { var its = cur.items; closeModal(); runImport(its); });
+    function tpl(title, prompt, kind) {
+      var useBtn = el('button', { class: 'btn', type: 'button', text: tr('Вставить пример') }), copyBtn = el('button', { class: 'btn', type: 'button', text: tr('Скопировать шаблон') });
+      var pre = el('pre', { class: 'imp-pre', text: prompt });
+      copyBtn.addEventListener('click', function () { copyText(prompt, copyBtn); });
+      useBtn.addEventListener('click', function () {
+        var ex = prompt.slice(prompt.indexOf('EXAMPLE\n') + 8); ta.value = ex; fmt.value = 'auto'; refresh(); ta.scrollIntoView({ block: 'nearest' });
+      });
+      var d = el('details', { class: 'fold' }, el('summary', { text: title }), el('div', { class: 'actions' }, copyBtn, useBtn, el('span', { class: 'spacer' })), pre);
+      return d;
+    }
+    showModal(tr('Импорт плана'), [
+      el('h2', { text: tr('Импорт плана') }),
+      el('p', { class: 'hint', text: tr('Составьте план во внешней LLM по шаблону ниже, вставьте результат сюда. Формат (текст или JSON) определяется автоматически. Импорт отменяется одним Ctrl+Z.') }),
+      el('div', { class: 'row2' }, field(tr('Дата по умолчанию'), 'imp-date', dt), field(tr('Формат'), 'imp-fmt', fmt)),
+      ta, prev,
+      el('div', { class: 'actions' }, go, el('button', { class: 'btn', type: 'button', text: tr('Закрыть'), on: { click: closeModal } })),
+      tpl(tr('Шаблон для LLM: текст'), IMPORT_TEXT_PROMPT, 'text'),
+      tpl(tr('Шаблон для LLM: JSON'), IMPORT_JSON_PROMPT, 'json')
+    ], ta);
+  }
   function helpModal() {
     var body = [el('h2', { text: tr('Горячие клавиши и управление') }), el('p', { class: 'hint', text: tr('Только для версии на компьютере.') })];
     HELP.forEach(function (g) {
@@ -4088,7 +4381,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; -webkit-tap-highl
         tr('Как часто подтягивать правки Claude и других устройств. Также проверяется при возврате на вкладку.')),
       row(tr('Имя устройства'), 's-device', device, tr('Пишется в коммит, чтобы было видно, откуда правка.'))
       ]),
-      el('div', { class: 'actions' }, saveNow, exportBtn, setExp, setImp, setFile, el('span', { class: 'spacer' }), out,
+      el('div', { class: 'actions' }, saveNow, exportBtn, setExp, setImp, setFile, el('button', { class: 'btn', type: 'button', text: tr('Импорт плана'), on: { click: function () { closeModal(); importModal(); } } }), el('span', { class: 'spacer' }), out,
         el('button', { class: 'btn', text: tr('Закрыть'), on: { click: closeModal } }))
     ]);
   }
