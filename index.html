@@ -346,6 +346,7 @@ body.is-dragging, body.is-dragging * { cursor: grabbing !important; user-select:
 .ev-desc { white-space: pre-line; margin: 1px 0 0 18px; font-family: var(--font-note); font-style: italic; font-size: 1em; line-height: 1.25; font-weight: 400; opacity: .9; overflow: hidden; overflow-wrap: anywhere;
   display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 99; }
 .ev.short .ev-desc { display: none; }
+.ev.measure .ev-desc, .ev.measure .ev-meta { display: none; }
 .ev-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin-top: 2px; }
 .ev-meta .lb { font-size: 10px; padding: 0 6px; }
 .ev-meta .est, .ev-meta .carried { font-size: 11px; }
@@ -2685,7 +2686,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; -webkit-tap-highl
     if (sc && sc.classList.contains('inf')) { if (!infRestore(infPrev, sc)) infCenterNow(sc); }
     else if (sc) { sc.scrollTop = gridScroll; sc.addEventListener('scroll', function () { if (sc.isConnected) gridScroll = sc.scrollTop; }); }
     if (sc) refreshLabels(sc);
-    root.querySelectorAll('.ev').forEach(fitDesc);
+    root.querySelectorAll('.ev').forEach(function (n) { if (n._s != null) n.classList.toggle('short', evShort(n, (n._e - n._s) * PPM)); fitDesc(n); });
     var introPlayed = false;
     var loadingAny = Object.keys(files).some(function (k) { return files[k].state === 'loading'; });
     if (narrow.matches) { introFlag = false; }
@@ -3331,11 +3332,27 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; -webkit-tap-highl
     return el('div', { class: 'cal-scroll' }, grid);
   }
 
+  // однострочный вид включается, как только нижний край касается текста: высоту «столбиком» меряем по факту и запоминаем
+  function evShort(n, h) {
+    if (h < 20) return true;
+    if (h >= 200) return false;
+    var w = n.isConnected ? n.clientWidth : 0;
+    if (!w) return h < 52;
+    if (n._nw !== w) { n._nw = w; n._nh = 0; n._ok = 1e9; }
+    if (n._nh) return h - 2 < n._nh;
+    if (h >= n._ok) return false;
+    var was = n.classList.contains('short');
+    n.classList.add('measure'); n.classList.remove('short');
+    var sc = n.scrollHeight, ch = n.clientHeight;
+    n.classList.remove('measure'); if (was) n.classList.add('short');
+    if (sc > ch + 0.5) { n._nh = sc; return true; }
+    n._ok = h; return false;
+  }
   function paintEv(node, s, e) {
     node._s = s; node._e = e;
     node.style.top = (s * PPM) + 'px';
     node.style.height = ((e - s) * PPM) + 'px';
-    node.classList.toggle('short', (e - s) * PPM < 36);
+    node.classList.toggle('short', evShort(node, (e - s) * PPM));
     node.classList.toggle('tiny', (e - s) * PPM < 64);
     var tm = node.querySelector('.ev-time'); if (tm) tm.textContent = hhmm(s) + '–' + hhmm(e);
     var dr = node.querySelector('.ev-dur'); if (dr) dr.textContent = durText(e - s);
@@ -3411,7 +3428,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; -webkit-tap-highl
       if (n._s == null) return;
       var h = (n._e - n._s) * ppm;
       n.style.top = (n._s * ppm) + 'px'; n.style.height = h + 'px';
-      n.classList.toggle('short', h < 36); n.classList.toggle('tiny', h < 64);
+      n.classList.toggle('short', evShort(n, h)); n.classList.toggle('tiny', h < 64);
     });
     tg.querySelectorAll('.now').forEach(function (n) { n.style.top = (nowMin() * ppm) + 'px'; });
   }
